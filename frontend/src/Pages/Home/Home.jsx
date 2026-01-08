@@ -1,7 +1,7 @@
 import React from 'react'
 import './Home.css'
 import Header from '../../Components/Header/Header'
-import ExploreMenu from '../../Components/ExploreMenu/ExploreMenu'
+// import ExploreMenu from '../../Components/ExploreMenu/ExploreMenu'
 import FoodDisplay from '../../Components/FoodDisplay/FoodDisplay'
 import Recipes from '../../Components/Recipes/Recipes'
 
@@ -11,7 +11,7 @@ const Home = () => {
   return (
     <div>
       <Header/>
-      <ExploreMenu/> 
+      {/* <ExploreMenu/>  */}
       <FoodDisplay/>
       <Recipes/>
     </div>
