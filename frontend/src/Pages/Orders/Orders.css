@@ -1,0 +1,190 @@
+.my-orders {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.my-orders h2 {
+  color: #ff6b35;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.my-orders-container {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.my-order-page {
+  display: grid;
+  grid-template-columns: 60px 2fr 1fr 0.8fr 1fr 120px;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-bottom: 1px solid #f0f0f0;
+  transition: background-color 0.3s ease;
+}
+
+.my-order-page:hover {
+  background-color: #fff5f2;
+}
+
+.my-order-page:last-child {
+  border-bottom: none;
+}
+
+.my-order-page img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.my-order-page p {
+  margin: 0;
+  color: #333;
+  font-size: 0.95rem;
+}
+
+.my-order-page p:first-of-type {
+  font-weight: 500;
+}
+
+.my-order-page p span {
+  color: #4eb314ff;
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.my-order-page p b {
+  color: #23201fff;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.my-order-page button {
+  background: linear-gradient(135deg, #ff6b35 0%, #ff8c5a 100%);
+  color: white;
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(255, 107, 53, 0.3);
+}
+
+.my-order-page button:hover {
+  background: linear-gradient(135deg, #ff8c5a 0%, #ff6b35 100%);
+  box-shadow: 0 4px 10px rgba(255, 107, 53, 0.4);
+  transform: translateY(-2px);
+}
+
+.my-order-page button:active {
+  transform: translateY(0);
+}
+
+
+/* Responsive Design */
+@media (max-width: 968px) {
+  .my-order-page {
+    grid-template-columns: 50px 1.5fr 0.8fr 0.7fr 1fr 100px;
+    gap: 0.8rem;
+    padding: 1.2rem;
+  }
+
+  .my-order-page img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .my-order-page p {
+    font-size: 0.85rem;
+  }
+
+  .my-order-page button {
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .my-orders h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .my-order-page {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    padding: 1.5rem 1rem;
+    position: relative;
+  }
+
+  .my-order-page img {
+    position: absolute;
+    top: 1.5rem;
+    left: 1rem;
+    width: 40px;
+    height: 40px;
+  }
+
+  .my-order-page p:first-of-type {
+    margin-left: 50px;
+    margin-bottom: 0.5rem;
+  }
+
+  .my-order-page p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+  }
+
+  .my-order-page p::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #ff6b35;
+    margin-right: 1rem;
+  }
+
+  .my-order-page p:nth-of-type(2)::before {
+    content: 'Total: ';
+  }
+
+  .my-order-page p:nth-of-type(3)::before {
+    content: 'Items: ';
+  }
+
+  .my-order-page p:nth-of-type(4)::before {
+    content: 'Status: ';
+  }
+
+  .my-order-page button {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .my-orders {
+    padding: 0 0.5rem;
+  }
+
+  .my-orders h2 {
+    font-size: 1.3rem;
+  }
+
+  .my-order-page {
+    padding: 1.2rem 0.8rem;
+  }
+
+  .my-order-page p {
+    font-size: 0.85rem;
+  }
+}

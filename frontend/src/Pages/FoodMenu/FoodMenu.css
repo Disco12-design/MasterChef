@@ -1,0 +1,264 @@
+/* Base Styles */
+.culinary-gallery {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  color: #333;
+    background: 
+    linear-gradient(rgba(186, 160, 143, 0.7), rgba(244, 193, 160, 0.7)),
+    url('/Images/food-list.jpg') no-repeat center center;
+  background-size: cover;
+  position: relative;
+  color: white;
+}
+
+.gallery-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, #ff9114ff,  #ffa75fff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.highlight {
+  color:  #ff6600;
+  font-weight: 800;
+}
+
+.gallery-subtitle {
+  text-align: center;
+  color: white;
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+/* Category Navigation */
+.flavor-nav {
+  margin-bottom: 3rem;
+}
+
+.category-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  
+}
+
+.category-pill {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 50px;
+  background-color: #f5f5f5;
+  color: #555;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: capitalize;
+  font-size: 0.9rem;
+}
+
+.category-pill:hover {
+  background-color: #ffddd2;
+  color: #d9480f;
+}
+
+.active-pill {
+  background-color:  #ff6600;;
+  color: white;
+  box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+}
+
+/* Dish Grid */
+.dish-mosaic {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.gourmet-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.gourmet-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dish-frame {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.dish-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.gourmet-card:hover .dish-art {
+  transform: scale(1.05);
+}
+
+.price-badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: 700;
+  color: #d9480f;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Quantity Controls */
+.quantity-modifier {
+  position: absolute;
+  bottom: 15px;
+  right: 15px;
+}
+
+.add-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color:  #ff6600;
+  color: black;
+  border: none;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.add-button:hover {
+  background-color: #ec9c66ff;
+  transform: scale(1.1);
+}
+
+.quantity-selector {
+  display: flex;
+  align-items: center;
+  background-color: black;
+  border-radius: 50px;
+  padding: 0.2rem;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.quantity-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background-color:  #ff6600;
+  color: #555;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.quantity-btn:hover {
+  background-color: #e9ecef;
+}
+
+.quantity-btn.plus {
+  color: #ec9c66ff;
+}
+
+.quantity-display {
+  margin: 0 0.5rem;
+  font-weight: 600;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* Dish Info */
+.dish-caption {
+  padding: 1.5rem;
+}
+
+.dish-name {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+.dish-story {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  background-color: black;
+  border-radius: 12px;
+  margin-top: 2rem;
+}
+
+.empty-icon {
+  width: 80px;
+  opacity: 0.7;
+  margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: #888;
+  margin-bottom: 1.5rem;
+}
+
+.reset-filter {
+  padding: 0.7rem 1.5rem;
+  background-color: #ff6b6b;
+  color: black;
+  border: none;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-filter:hover {
+  background-color: #ff5252;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+  .dish-mosaic {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+  
+  .gallery-title {
+    font-size: 2rem;
+  }
+}

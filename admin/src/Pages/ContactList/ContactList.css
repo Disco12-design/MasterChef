@@ -1,0 +1,101 @@
+
+
+.contact-list-page {
+  width: 100%;
+  padding: 90px;
+  background: #fbeada;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.contact-list {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.contact-list h1 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.header-img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.contact-us-heading h2 {
+  font-size: 20px;
+  color: #555;
+  margin-top: 10px;
+}
+
+.contact-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.contact-table thead {
+  background: #ff8c42; 
+  color: white;
+}
+
+.contact-table th,
+.contact-table td {
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 15px;
+}
+
+.contact-table th {
+  font-weight: 600;
+}
+
+.contact-table tbody tr {
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s;
+}
+
+.contact-table tbody tr:hover {
+  background: #fff6f0;
+}
+
+
+.recipe-thumb {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #eee;
+}
+
+
+.delete {
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.2s;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.delete:hover {
+  background: rgba(255, 140, 66, 0.1);
+  transform: scale(1.1);
+}
+
+.delete img {
+  width: 40px;
+  height: 40px;
+}

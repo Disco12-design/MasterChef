@@ -1,0 +1,226 @@
+/* ContactUs.css */
+.chef-contact-page {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  background: linear-gradient(45deg, #f3830cff, #f1e7bcff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.chef-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.chef-card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  border-top: 5px solid var(--accent-color);
+}
+
+.chef-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.chef-card.expanded {
+  grid-row: span 2;
+}
+
+.chef-image {
+  height: 250px;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  transition: height 0.4s ease;
+}
+
+.chef-card.expanded .chef-image {
+  height: 350px;
+}
+
+.chef-content {
+  padding: 1.5rem;
+}
+
+.chef-basic-info {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.chef-basic-info h2 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.chef-title {
+  font-weight: 600;
+  margin: 0.3rem 0 1rem;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.rate-bubble {
+  position: absolute;
+  top: 0;
+  right: 0;
+  color: grey;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.chef-details {
+  padding-top: 1rem;
+  border-top: 1px dashed #ddd;
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.detail-section {
+  margin-bottom: 1.5rem;
+}
+
+.detail-section h3 {
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.detail-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.detail-section li {
+  padding: 0.3rem 0;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.detail-section li:before {
+  content: "•";
+  color: var(--accent-color);
+  position: absolute;
+  left: 0;
+  font-size: 1.2rem;
+}
+
+.detail-section p {
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+}
+
+.detail-section span {
+  margin-right: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.chef-bio {
+  color: #555;
+  line-height: 1.6;
+  margin: 1.5rem 0;
+}
+
+.view-details-btn{
+  /* Basic Button Styles */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px; /* Rounded corners */
+  background: linear-gradient(135deg, #f08616ff, #ffffffff); /* Gradient background */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+
+  /* Hover Effects */
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg,  #ffffffff,#f08616ff); /* Reverse gradient on hover */
+  }
+
+  /* Active/Pressed Effect */
+  &:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Optional Ripple Effect */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    /* background: rgba(255, 255, 255, 0.5); */
+    opacity: 0;
+    border-radius: 100%;
+    transform: scale(1, 1) translate(-50%);
+    transform-origin: 50% 50%;
+  }
+
+  &:focus:not(:active)::after {
+    animation: ripple 2s ease-out;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0, 0);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(20, 20);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .chef-gallery {
+    grid-template-columns: 1fr;
+  }
+  
+  .page-header h1 {
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,96 @@
+.list {
+  width: 95%;
+  margin: 20px auto;
+  color: #333;
+  background:#fbeada;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f7f8fc;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 24px;
+  margin-bottom: 5px;
+  color: #ff6600;
+}
+
+.header p {
+  font-size: 14px;
+  color: #666;
+}
+
+.food-list {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  overflow: hidden;
+}
+
+.food-list-header {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 2fr 1fr 120px;
+  padding: 15px;
+  font-weight: bold;
+  background: #f1f3f5;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.food-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr 2fr 1fr 120px;
+  padding: 15px;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.food-item img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.category {
+  background: #e6f4ea;
+  color: #34a853;
+  font-size: 12px;
+  padding: 3px 6px;
+  border-radius: 10px;
+  text-align: center;
+  display: inline-block;
+}
+
+.actions button {
+  margin-right: 5px;
+  border: none;
+  background: #f1f3f5;
+  padding: 5px 8px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  background: #ddd;
+}
+
+.delete img {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+  transition: transform 0.2s, filter 0.3s;
+  filter: invert(28%) sepia(90%) saturate(7500%) hue-rotate(350deg) brightness(90%) contrast(90%);
+}
+
+.delete img:hover {
+  
+  filter: invert(20%) sepia(90%) saturate(8000%) hue-rotate(0deg) brightness(100%) contrast(100%);
+}

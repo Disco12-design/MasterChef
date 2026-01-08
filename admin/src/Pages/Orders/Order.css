@@ -1,0 +1,244 @@
+.order.add {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(255, 165, 0, 0.1);
+}
+
+.order.add h3 {
+  color: #e55d00;
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 3px solid #ff914d;
+  padding-bottom: 1rem;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Order Card Container */
+.order-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 2px solid #ffe0b3;
+  box-shadow: 0 3px 10px rgba(229, 93, 0, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(229, 93, 0, 0.2);
+  border-color: #ff914d;
+}
+
+/* Order Divider */
+.order-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #ff914d 20%, #e55d00 50%, #ff914d 80%, transparent 100%);
+  margin: 2rem 0;
+  position: relative;
+}
+
+.order-divider::before {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: #e55d00;
+  padding: 0 1rem;
+  font-size: 1.2rem;
+}
+
+.order-item {
+  background: #fff3e0;
+  padding: 1.2rem;
+  border-radius: 8px;
+  border-left: 4px solid #e55d00;
+  box-shadow: 0 2px 6px rgba(229, 93, 0, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: #333;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.order-item::before {
+  font-size: 1.5rem;
+  position: absolute;
+  left: -2px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #e55d00;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(229, 93, 0, 0.3);
+}
+
+.order-item img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: sepia(1) saturate(3) hue-rotate(15deg);
+  margin-left: 2rem;
+}
+
+.order-item-name {
+  background: #fff3e0;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #e55d00;
+  border: 1px solid #ffcc99;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.order-item-address {
+  background: #fff8f0;
+  padding: 0.5rem 1rem 0.5rem 3rem;
+  border-radius: 6px;
+  color: #666;
+  border: 1px solid #ffe0b3;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.order-item-city {
+  background: #fff8f0;
+  padding: 0.5rem 1rem 0.5rem 3rem;
+  border-radius: 6px;
+  color: #555;
+  border: 1px solid #ffe0b3;
+  margin-bottom: 0.75rem;
+  font-size: 0.9rem;
+  position: relative;
+}
+
+.order-item-phone,
+.order-phone {
+  background: #ff914d;
+  color: white;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  text-align: left;
+  position: relative;
+}
+
+.order-amount {
+  background: #fff3e0; 
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border-radius: 6px;
+  color: #e55d00; 
+  border: 1px solid #ffcc99;
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.order-amount::before {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem; 
+}
+
+
+
+.order-amount p {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.order-status {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 3rem;
+  border: 2px solid #ff914d;
+  border-radius: 6px;
+  background: white;
+  color: #e55d00;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  position: relative;
+  background-repeat: no-repeat;
+  background-position: 1rem center;
+  background-size: 20px;
+}
+
+.order-status:hover {
+  background-color: #fff3e0;
+  border-color: #e55d00;
+}
+
+.order-status:focus {
+  background-color: #e55d00;
+  color: white;
+  border-color: #e55d00;
+}
+
+.order-status option {
+  background: white;
+  color: #333;
+  padding: 0.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .order.add {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .order.add h3 {
+    font-size: 1.5rem;
+  }
+
+  .order-card {
+    padding: 1rem;
+  }
+  
+  .order-item,
+  .order-item-name,
+  .order-item-address,
+  .order-item-city,
+  .order-item-phone,
+  .order-phone,
+  .order-amount,
+  .order-status {
+    padding-left: 2.5rem;
+  }
+  
+  .order-item::before {
+    width: 30px;
+    height: 30px;
+    font-size: 1.2rem;
+  }
+  
+  .order-item img {
+    margin-left: 1.5rem;
+  }
+}
