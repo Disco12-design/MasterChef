@@ -4,7 +4,7 @@ import axios from "axios";
 export const EmailContext = createContext();
 
 const EmailContextProvider = (props) => {
-  const url = "http://localhost:4000";
+  const url = "https://masterchef-backend-ld1h.onrender.com";
   const [token, setToken] = useState("");
   const [food_list, setFoodList] = useState([]);
   const [recipe_list, setRecipeList] = useState([]);
