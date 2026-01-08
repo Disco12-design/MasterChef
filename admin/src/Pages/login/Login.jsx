@@ -63,7 +63,7 @@ const Login = () => {
           <div className="social-links">
             <span>LOREM IPSUM</span>
             <span className="separator">|</span>
-            <span>LOREM IPSUM</span>
+           
           </div>
         </div>
 
