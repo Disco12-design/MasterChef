@@ -11,7 +11,7 @@ import Contact from './Pages/Contact/Contact'
 import RecipeList from './Pages/RecipeList/RecipeList'
 import ContactList from './Pages/ContactList/ContactList'
 import Dashboard from './Components/Dashboard/Dashboard'
-import Login from './Pages/Login/Login'
+import Login from './Pages/login/login'
 import { AdminContext } from './Context/AdminContext'
 
 const App = () => {
