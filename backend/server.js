@@ -10,13 +10,20 @@ import cartRouter from "./routes/cartRoute.js"
 import orderRouter from "./routes/orderRoute.js"
 import adminRouter from "./routes/adminRoute.js"
 
+
 //app config
 const app = express()
 const port = process.env.PORT || 4000
 
+const allowedDomains = process.env.ALLOWED_DOMAINS.split(',');
+const corsOptions = {
+  origin: allowedDomains,
+  credentials: true,
+};
 // middleware 
 app.use(express.json())
-app.use(cors())
+app.use(cors(corsOptions))
+
 
 // db connection
 connectDB();

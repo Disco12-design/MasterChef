@@ -1,36 +1,44 @@
 import React, { useState, useEffect, useContext } from "react";
-import { NavLink, Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+import Skeleton from "@mui/material/Skeleton";
 import { useCart } from "../Context/CartContext";
 import { EmailContext } from "../Context/EmailContext";
 import "./Navbar.css";
 
-const Navbar = ({ setShowLogin }) => {
+const NavbarSkeleton = () => (
+  <div className="navbar">
+    <div className="navbar-container">
+      <Skeleton variant="rectangular" width={160} height={40} />
+      <div className="skeleton-links">
+        <Skeleton width={60} />
+        <Skeleton width={60} />
+        <Skeleton width={60} />
+      </div>
+      <div className="skeleton-right">
+        <Skeleton variant="rectangular" width={90} height={36} />
+        <Skeleton variant="circular" width={36} height={36} />
+      </div>
+    </div>
+  </div>
+);
+
+const Navbar = ({ loading, setShowLogin }) => {
+  if (loading) return <NavbarSkeleton />;
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { cartItems } = useCart();
+  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [animateBadge, setAnimateBadge] = useState(false);
   const [prevCartCount, setPrevCartCount] = useState(0);
+
+  const { cartItems } = useCart();
   const { token, setToken } = useContext(EmailContext);
   const navigate = useNavigate();
-  const [showProfileDropdown, setShowProfileDropdown] = useState(false);
-
-  const logout = () => {
-    localStorage.removeItem("token");
-    setToken("");
-    setShowProfileDropdown(false);
-    navigate("/");
-  };
-
-  const handleOrdersClick = () => {
-    navigate("/my-orders");
-    setShowProfileDropdown(false);
-  };
 
   const totalCartItems = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
-  // Animate badge when cart changes
   useEffect(() => {
     if (totalCartItems > prevCartCount) {
       setAnimateBadge(true);
@@ -40,108 +48,57 @@ const Navbar = ({ setShowLogin }) => {
     setPrevCartCount(totalCartItems);
   }, [totalCartItems, prevCartCount]);
 
-  const toggleMenu = () => setIsMenuOpen(!isMenuOpen);
-  const toggleProfileDropdown = () =>
-    setShowProfileDropdown(!showProfileDropdown);
+  const logout = () => {
+    localStorage.removeItem("token");
+    setToken("");
+    navigate("/");
+  };
 
-  const handleCartClick = (e) => {
-    e.preventDefault();
-    if (!token) {
-      // If not logged in, show login modal instead
-      setShowLogin(true);
-    } else {
-      navigate("/cart");
-    }
+  const handleCartClick = () => {
+    if (!token) setShowLogin(true);
+    else navigate("/cart");
+  };
+
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setShowProfileDropdown(false);
   };
 
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        {/* Left: Logo */}
-        <div className="navbar-left">
-          <NavLink to="/" className="logo-link">
-            <img src="Images/logo-food.png" alt="Logo" className="logo" />
-          </NavLink>
-        </div>
+        <NavLink to="/" className="logo-link" onClick={closeMenu}>
+          <img src="Images/logo-food.png" alt="Logo" className="logo" />
+        </NavLink>
 
-        {/* Hamburger icon */}
         <button
           className={`hamburger ${isMenuOpen ? "open" : ""}`}
-          onClick={toggleMenu}
-          aria-label="Menu"
-          aria-expanded={isMenuOpen}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
         >
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
-          <span className="hamburger-line"></span>
+          <span />
+          <span />
+          <span />
         </button>
 
-        {/* Navigation links */}
         <div className={`navbar-menu ${isMenuOpen ? "active" : ""}`}>
-          <ul className="nav-links">
-            <li>
-              <NavLink
-                to="/"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active" : ""}`
-                }
-                end
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Home
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/food-Menu"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active" : ""}`
-                }
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Menu
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/recipes-home"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active" : ""}`
-                }
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Recipes
-              </NavLink>
-            </li>
-            <li>
-              <NavLink
-                to="/contact-us"
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? "active" : ""}`
-                }
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contact Us
-              </NavLink>
-            </li>
+          <NavLink to="/" onClick={closeMenu}>Home</NavLink>
+          <NavLink to="/food-menu" onClick={closeMenu}>Menu</NavLink>
+          <NavLink to="/recipes-home" onClick={closeMenu}>Recipes</NavLink>
+          <NavLink to="/contact-us" onClick={closeMenu}>Contact</NavLink>
 
-            {!token && (
-              <li className="mobile-signin">
-                <button
-                  className="sign-in-button"
-                  onClick={() => {
-                    setShowLogin(true);
-                    setIsMenuOpen(false);
-                  }}
-                >
-                  Sign In
-                </button>
-              </li>
-            )}
-          </ul>
+          {!token && (
+            <button
+              className="sign-in-button mobile-only"
+              onClick={() => {
+                setShowLogin(true);
+                closeMenu();
+              }}
+            >
+              Sign In
+            </button>
+          )}
         </div>
 
-        {/* Right side */}
         <div className="navbar-right">
           {!token ? (
             <button
@@ -151,46 +108,36 @@ const Navbar = ({ setShowLogin }) => {
               Sign In
             </button>
           ) : (
-            <div className="navbar-profile">
+            <div className="profile-wrapper">
               <img
                 src="Images/user.png"
                 alt="Profile"
-                className="profile-img no-hover"
-                onClick={toggleProfileDropdown}
+                className="profile-img"
+                onClick={() =>
+                  setShowProfileDropdown(!showProfileDropdown)
+                }
               />
               {showProfileDropdown && (
-                <ul className="nav-profile-dropdown no-hover">
-                  <li onClick={handleOrdersClick}>
-                    <img src="Images/shopping-bag.png" alt="" />
-                    <p>Orders</p>
-                  </li>
-                  <hr />
-                  <li onClick={logout}>
-                    <img src="Images/logout.png" alt="" />
-                    <p>Logout</p>
-                  </li>
-                </ul>
+                <div className="profile-dropdown">
+                  <p onClick={() => navigate("/my-orders")}>My Orders</p>
+                  <p onClick={logout}>Logout</p>
+                </div>
               )}
             </div>
           )}
 
-          {/* Cart icon (requires login) */}
-          <div className="cart-icon-wrapper">
-            <button
-              className="icon-button"
-              aria-label="Cart"
-              onClick={handleCartClick}
-            >
-              <img src="Images/basket.png" alt="Basket" className="nav-icon" />
-              {totalCartItems > 0 && (
-                <span
-                  className={`cart-badge ${animateBadge ? "animate" : ""}`}
-                >
-                  {totalCartItems}
-                </span>
-              )}
-            </button>
-          </div>
+          <button className="cart-btn" onClick={handleCartClick}>
+            <img src="Images/basket.png" alt="Cart" />
+            {totalCartItems > 0 && (
+              <span
+                className={`cart-badge ${
+                  animateBadge ? "animate" : ""
+                }`}
+              >
+                {totalCartItems}
+              </span>
+            )}
+          </button>
         </div>
       </div>
     </nav>
