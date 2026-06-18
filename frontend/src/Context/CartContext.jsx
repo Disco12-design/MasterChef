@@ -5,7 +5,7 @@ export const CartContext = createContext();
 
 
 export const CartProvider = ({ children }) => {
-  const url = import.meta.env.VITE_BACKEND_URL || "http://localhost:4000";
+  const url = import.meta.env.VITE_BACKEND_URL || "https://masterchef-backend-ld1h.onrender.com";
   const [token, setToken] = useState(localStorage.getItem("token"));
 
  

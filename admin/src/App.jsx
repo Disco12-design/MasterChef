@@ -15,7 +15,7 @@ import Login from './Pages/Login/Login'
 
 
 const App = () => {
-  const url = import.meta.env.VITE_BACKEND_URL || 'http://localhost:4000'
+  const url = import.meta.env.VITE_BACKEND_URL || 'https://masterchef-backend-ld1h.onrender.com'
   const location = useLocation()
   const isLoginPage = location.pathname === "/login"
 
