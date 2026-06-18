@@ -17,7 +17,8 @@ app.use(cors({
   origin: [
     "http://localhost:5173",
     "http://localhost:5175",
-    "https://masterchef-frontend.onrender.com"
+    "https://masterchef-frontend.onrender.com",
+    "https://masterchef-backend-ld1h.onrender.com"
   ],
   credentials: true
 }));
