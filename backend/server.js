@@ -16,7 +16,7 @@ const port = process.env.PORT || 4000
 
 // middleware
 app.use(cors({
-  origin: ["http://localhost:5175", "http://localhost:5176"],
+  origin: ["http://localhost:5175", "http://localhost:5176", "https://masterchef-frontend.onrender.com" ],
   credentials: true
 }))
 app.use(express.json())
