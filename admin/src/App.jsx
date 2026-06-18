@@ -1,29 +1,27 @@
-import React, { useContext } from 'react'
+import React from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './Components/Navbar/Navbar'
 import Sidebar from './Components/Sidebar/Sidebar'
 import List from './Pages/List/List'
 import Order from './Pages/Orders/Order'
 import Add from './Pages/Add/Add'
-import { ToastContainer } from 'react-toastify';
+import { ToastContainer } from 'react-toastify'
 import Recipes from './Pages/Recipe/Recipes'
 import Contact from './Pages/Contact/Contact'
 import RecipeList from './Pages/RecipeList/RecipeList'
 import ContactList from './Pages/ContactList/ContactList'
 import Dashboard from './Components/Dashboard/Dashboard'
 import Login from './Pages/Login/Login'
-import { AdminContext } from './Context/AdminContext'
+
 
 const App = () => {
-
-  const url = "https://masterchef-backend-ld1h.onrender.com";
-  const location = useLocation();
-  const isLoginPage = location.pathname === "/login";
-  
+  const url = import.meta.env.VITE_BACKEND_URL || 'http://localhost:4000'
+  const location = useLocation()
+  const isLoginPage = location.pathname === "/login"
 
   return (
     <div>
-      <ToastContainer/>
+      <ToastContainer />
 
       {!isLoginPage && <Navbar />}
       {!isLoginPage && <hr />}

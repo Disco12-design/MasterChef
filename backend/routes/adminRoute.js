@@ -1,7 +1,7 @@
 
 import express from 'express'
 import { loginAdmin } from '../controllers/adminController.js'
-// import authMiddleware from '../middleware/auth.js'
+import authMiddleware from '../middleware/auth.js'
 
 const adminRouter = express.Router()
 

@@ -32,7 +32,7 @@ const Contact = ({ url }) => {
       const dishesArray = data.bestDish
         .split(',')
         .map(dish => dish.trim())
-        .filter(dish => dish !== '') /
+        .filter(dish => dish !== '') 
       
       formData.append('bestDish', JSON.stringify(dishesArray))
       
@@ -56,8 +56,7 @@ const Contact = ({ url }) => {
           rate: '',
           boi: '',
         })
-        setImage(false)
-      } else {
+        setImage(null)      } else {
         toast.error("Something went wrong when adding contact ")
       }
     } catch (err) {
